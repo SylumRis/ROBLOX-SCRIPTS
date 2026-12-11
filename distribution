@@ -1,1 +1,23 @@
 
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+local Games = {
+    -- Untitled Monkey Game
+    [78203199643918] = function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/brawlotik/rbl-emu-auto-/refs/heads/main/auto%20mation'))()
+    end,
+
+    -- Другая игра (вставь свой ID и строки loadstring, можно несколько):
+    -- [1234567890] = function()
+    --     loadstring(game:HttpGet('ССЫЛКА_1'))()
+    --     loadstring(game:HttpGet('ССЫЛКА_2'))()
+    -- end,
+}
+
+local run = Games[game.PlaceId]
+if run then
+    local ok, err = pcall(run)
+    if not ok then warn("[Loader] Error: " .. tostring(err)) end
+else
+    print("[Loader] Wrong game/script PlaceId " .. game.PlaceId)
+end
